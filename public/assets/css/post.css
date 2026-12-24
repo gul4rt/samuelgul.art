@@ -34,7 +34,7 @@
 .p-body ul,.p-body ol{padding-left:22px;margin:0 0 24px}
 .p-body li{margin-bottom:8px}
 .p-body blockquote{margin:0 0 24px;padding:14px 20px;border-left:2px solid var(--g3);background:var(--panel);font-style:italic}
-.p-body code{font:400 .88em var(--fm);color:var(--g1);background:rgba(255,107,107,.08);padding:2px 6px;border-radius:3px}
+.p-body code{font:400 .88em var(--fm);color:var(--g1);background:rgba(229,130,123,.08);padding:2px 6px;border-radius:3px}
 .p-body pre{background:var(--panel);border:1px solid var(--line);padding:18px 20px;overflow-x:auto;margin:0 0 24px}
 .p-body pre code{background:none;color:var(--body);padding:0;font-size:.9rem;line-height:1.7}
 .p-body img{max-width:100%;display:block;margin:0 0 24px;border:1px solid var(--line)}
@@ -62,7 +62,7 @@
   .p-lang a,.p-lang span{padding:8px 0}
   .p-lang a{padding:8px 2px}
   /* escopo no header: o .p-back do rodapé do artigo mantém o layout em linha */
-  .p-head .p-back{order:3;flex:1 1 100%;letter-spacing:.1em;padding-top:10px;border-top:1px dashed rgba(255,107,107,.14)}
+  .p-head .p-back{order:3;flex:1 1 100%;letter-spacing:.1em;padding-top:10px;border-top:1px dashed rgba(229,130,123,.14)}
   .p-meta{margin-bottom:32px}
   .p-item{padding:20px 18px}
 }

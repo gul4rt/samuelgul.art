@@ -23,7 +23,7 @@ const importMap = JSON.stringify({
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <!-- o importmap PRECISA ficar no HTML (a spec não permite arquivo separado) -->
 <script is:inline type="importmap" set:html={importMap}></script>
@@ -64,22 +64,6 @@ const importMap = JSON.stringify({
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
     <div class="hero-deco">
-      <div class="plx" data-parallax="0.14"><div class="gear-hero" id="gearHero"></div></div>
-      <div class="plx" data-parallax="0.07">
-        <svg class="circuit" viewBox="0 0 260 640" fill="none" preserveAspectRatio="xMidYMin meet">
-          <path class="trace" pathLength="1" d="M40 0 V140 L90 190 V320 L40 370 V520 L90 570 V640" stroke="rgba(255,59,48,.55)" stroke-width="1.5"/>
-          <path class="trace" pathLength="1" d="M40 80 H200 V160" stroke="rgba(255,59,48,.45)" stroke-width="1.5"/>
-          <path class="trace" pathLength="1" d="M40 220 H150" stroke="rgba(255,59,48,.45)" stroke-width="1.5"/>
-          <path class="trace" pathLength="1" d="M90 320 H180" stroke="rgba(255,59,48,.45)" stroke-width="1.5"/>
-          <path class="trace" pathLength="1" d="M40 460 H130" stroke="rgba(255,59,48,.45)" stroke-width="1.5"/>
-          <circle class="pad" cx="200" cy="160" r="4" stroke="rgba(255,176,58,.7)" stroke-width="1.5"/>
-          <circle class="pad" cx="150" cy="220" r="4" stroke="rgba(255,176,58,.7)" stroke-width="1.5"/>
-          <circle class="pad" cx="180" cy="320" r="4" stroke="rgba(255,176,58,.7)" stroke-width="1.5"/>
-          <circle class="pad" cx="130" cy="460" r="4" stroke="rgba(255,176,58,.7)" stroke-width="1.5"/>
-          <circle class="pad" cx="90" cy="190" r="3" fill="rgba(255,107,107,.6)"/>
-          <circle class="pad" cx="40" cy="370" r="3" fill="rgba(255,107,107,.6)"/>
-        </svg>
-      </div>
       <span class="cx" data-parallax="0.05" style="left:14%;top:20%">+</span>
       <span class="cx" data-parallax="0.09" style="left:70%;top:72%">+</span>
       <span class="cx" data-parallax="0.04" style="left:38%;top:84%">+</span>
@@ -94,13 +78,13 @@ const importMap = JSON.stringify({
       </h1>
       <p class="hero-sub">Notes on information security, engineering and technology. What I learn, build and explore.</p>
       <div class="hero-meta">
-        <span>OPERATOR: <b>gul4rt</b></span><span class="sep">/</span>
+        <span>AUTHOR: <b>gul4rt</b></span><span class="sep">/</span>
         <span>ROLE: CYBERSECURITY ANALYST</span><span class="sep">/</span>
-        <span>SYS.TIME <b id="clock">--:--:--</b></span><span class="sep">/</span>
+        <span>LOCAL TIME <b id="clock">--:--:--</b></span><span class="sep">/</span>
         <span><i class="dot"></i>ONLINE</span>
       </div>
     </div>
-    <div class="scroll-cue"><i data-lucide="arrow-down"></i><span>SCROLL TO DECRYPT</span></div>
+    <div class="scroll-cue"><i data-lucide="arrow-down"></i><span>SCROLL</span></div>
   </section>
 
   <!-- ============ SEC.01 — ABOUT ============ -->
@@ -115,9 +99,7 @@ const importMap = JSON.stringify({
           <p class="rv-f" style="transition-delay:.12s">I enjoy turning security challenges into <em class="hl">practical solutions</em>, exploring technology, automation, and engineering.</p>
         </div>
         <div class="dossier rv-f" style="transition-delay:.3s">
-          <span class="screw s1" style="--sr:23deg"></span><span class="screw s2" style="--sr:-58deg"></span>
-          <span class="screw s3" style="--sr:76deg"></span><span class="screw s4" style="--sr:-12deg"></span>
-          <div class="dos-head"><span><b>//</b> DOSSIER</span><b>NO. 047</b></div>
+          <div class="dos-head"><span><b>//</b> TABLE 01</span><b>OPERATOR RECORD</b></div>
           <!-- EDITE AQUI: dados do dossier -->
           <dl style="margin:0">
             <div class="drow"><dt>HANDLE</dt><dd>gul4rt</dd></div>
@@ -128,7 +110,6 @@ const importMap = JSON.stringify({
             <div class="drow"><dt>LOCATION</dt><dd>[ Brazil ]</dd></div>
             <div class="drow"><dt>STATUS</dt><dd class="st"><i class="dot"></i>ONLINE</dd></div>
           </dl>
-          <svg id="barcode" aria-hidden="true"></svg>
           <div class="dos-id">ID 047-GRT</div>
         </div>
       </div>
@@ -173,7 +154,7 @@ const importMap = JSON.stringify({
       <div class="stage-panel rv-f" id="mcuWrap" data-cursor="ROTATE">
         <span class="cb tl"></span><span class="cb tr"></span><span class="cb bl"></span><span class="cb br"></span>
         <div class="hud hud-tl">&gt; INSPECTOR<span id="hudName">— HOVER A COMPONENT —</span><span id="hudDesc"></span></div>
-        <div class="hud hud-tr">GUL4RT-IND · REV.A</div>
+        <div class="hud hud-tr">FIG. 01 · GUL4RT-IND · REV.A</div>
         <div class="hud hud-bl">DRAG ROTATE · DBL-CLICK RESET · PINCH TO ZOOM</div>
       </div>
 
@@ -223,10 +204,9 @@ const importMap = JSON.stringify({
       <a class="soc" id="ghLink" data-cursor="OPEN"><i data-lucide="git-branch"></i>GITHUB</a>
       <a class="soc" id="liLink" data-cursor="OPEN"><i data-lucide="briefcase"></i>LINKEDIN</a>
     </div>
-    <div class="foot-gears" id="gearPair" aria-hidden="true"><div class="fg fg1"></div><div class="fg fg2"></div></div>
     <div class="foot-bar">
-      <span>© <span id="footYear">2026</span> GUL4RT — ALL SYSTEMS NOMINAL</span>
-      <span class="eof">EOF // TRANSMISSION ENDS</span>
+      <span>© <span id="footYear">2026</span> GUL4RT — PERSONAL LOG</span>
+      <span class="eof">END OF DOCUMENT</span>
       <span>HANDCRAFTED HTML — VIEW-SOURCE ENCOURAGED</span>
     </div>
   </div>

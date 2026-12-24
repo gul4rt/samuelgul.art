@@ -2,7 +2,6 @@
 import './board.js'; // 3D — autocontido, falha em silêncio
 import { ticks, startLoop } from './loop.js';
 import { initCursor }   from './ui/cursor.js';
-import { initGears }    from './ui/gears.js';
 import { initReveal }   from './ui/reveal.js';
 import { initCarousel } from './ui/carousel.js';
 import { initSliders }  from './ui/sliders.js';
@@ -19,12 +18,10 @@ renderFocus();   // antes do reveal, para as linhas entrarem no observer
 initNav();
 initCarousel();
 initSliders();
-initGears();
 initReveal();
 initCursor();
 initParallax();
 initClock();
-drawBarcode();
 initCertTicker();
 initLoadSequence();
 startLoop();
@@ -88,20 +85,6 @@ function initCertTicker(){
     i = (i + 1) % site.certs.length;
     scramble(el, site.certs[i], 900);
   }, 4200);
-}
-
-/* ---------- código de barras do dossier ---------- */
-function drawBarcode(){
-  const svg = document.getElementById('barcode');
-  let bars = '', x = 0;
-  for (let i = 0; i < 44; i++){
-    const w = [1, 1, 2, 3][Math.floor(Math.random() * 4)];
-    bars += `<rect x="${x}" y="0" width="${w}" height="34" fill="rgba(138,138,142,.6)"/>`;
-    x += w + (Math.random() > .5 ? 3 : 2);
-  }
-  svg.setAttribute('viewBox', `0 0 ${x} 34`);
-  svg.setAttribute('width', x * 0.9);
-  svg.innerHTML = bars;
 }
 
 /* ---------- sequência de entrada (load) ---------- */

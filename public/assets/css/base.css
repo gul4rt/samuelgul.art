@@ -7,17 +7,7 @@ html{color-scheme:dark;scrollbar-color:var(--g5) #0B0B0C;scrollbar-width:thin}
 ::selection{background:var(--g4);color:#F5F5F5}
 :focus-visible{outline:1px solid var(--acc);outline-offset:3px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-/* grade técnica de fundo (fina + major) */
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,107,107,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,107,107,.045) 1px,transparent 1px),
-    linear-gradient(rgba(255,107,107,.075) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,107,107,.075) 1px,transparent 1px);
-  background-size:56px 56px,56px 56px,280px 280px,280px 280px;
-}
-/* ruído sutil por cima de tudo */
+/* ruído sutil por cima de tudo (textura de papel; manter leve) */
 .noise{
   position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");

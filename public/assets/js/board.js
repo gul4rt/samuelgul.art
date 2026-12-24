@@ -44,8 +44,8 @@ import { mcuSliders } from './ui/sliders.js';
 
     scene.add(new THREE.HemisphereLight(0x38130f, 0x0b0b0c, 0.9));
     const key = new THREE.DirectionalLight(0xffd9a0, 2.3); key.position.set(6, 10, 6);  scene.add(key);
-    const rim = new THREE.DirectionalLight(0xff3b30, 1.3); rim.position.set(-8, 4, -7); scene.add(rim);
-    const fil = new THREE.DirectionalLight(0xff3b30, 0.4); fil.position.set(0, -5, 5);  scene.add(fil);
+    const rim = new THREE.DirectionalLight(0xe5484d, 1.3); rim.position.set(-8, 4, -7); scene.add(rim);
+    const fil = new THREE.DirectionalLight(0xe5484d, 0.4); fil.position.set(0, -5, 5);  scene.add(fil);
 
     const resize = () => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
