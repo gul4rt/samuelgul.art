@@ -2,7 +2,7 @@
    state: 'ACTIVE' | 'RAMPING' | 'STANDBY' */
 export const focusAreas = [
   { title: 'Detection Engineering',
-    desc:  'Monitoring, triage and incident response',
+    desc:  'Detection rules, telemetry fusion and incident response.',
     state: 'ACTIVE' },
   { title: 'Automation & Tooling',
     desc:  'Security automation, scripting and workflow development.',
@@ -13,7 +13,7 @@ export const focusAreas = [
   { title: 'Network Security',
     desc:  'Network architecture, traffic analysis and hardening.',
     state: 'ACTIVE' },
-    { title: 'AI Security',
+  { title: 'AI Security',
     desc:  'AI model security and secure development pipelines.',
     state: 'RAMPING' }
 ];
