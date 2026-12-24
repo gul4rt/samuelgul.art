@@ -18,10 +18,26 @@
 
 /* ===== ARTIGO ===== */
 .p-main{position:relative;z-index:1;padding:130px 0 60px}
+/* manchas abstratas do blog, no espírito das seções da home: 3 luzes defasadas
+   no topo (cabeçalho do artigo/índice) e outras 3 na base (rodapé/paginação).
+   ::after respira dessincronizado (delay negativo) pra não pulsar junto */
+.p-main::before,.p-main::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;animation:glow-breathe 12s ease-in-out infinite alternate}
+.p-main::before{background:
+  radial-gradient(340px at 18% 8%,rgba(229,72,77,.04),transparent 70%),
+  radial-gradient(440px 200px at 2% 4%,rgba(229,72,77,.03),transparent 70%),
+  radial-gradient(200px at 36% 16%,rgba(229,72,77,.025),transparent 70%)}
+.p-main::after{animation-delay:-6s;background:
+  radial-gradient(300px at 78% 92%,rgba(229,72,77,.035),transparent 70%),
+  radial-gradient(400px 200px at 98% 99%,rgba(229,72,77,.025),transparent 70%),
+  radial-gradient(180px at 58% 84%,rgba(229,72,77,.02),transparent 70%)}
+@keyframes glow-breathe{from{opacity:.88}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .p-main::before,.p-main::after{animation:none}
+}
 .p-wrap{width:min(760px,92vw);margin-inline:auto}
 .p-kicker{font:500 12px var(--fm);letter-spacing:.24em;color:var(--g2);margin:0 0 20px}
 .p-kicker b{color:var(--acc);font-weight:500}
-.p-title{font:700 clamp(2rem,5.4vw,3.6rem)/1.08 var(--fh);letter-spacing:-.02em;margin:0 0 20px}
+.p-title{font:600 clamp(2rem,5.4vw,3.6rem)/1.08 var(--fh);letter-spacing:-.035em;margin:0 0 20px}
 .p-meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:400 11px var(--fm);letter-spacing:.14em;color:var(--dim);margin:0 0 44px}
 .p-meta b{color:var(--g1);font-weight:500}
 .p-meta .sep{color:var(--faint)}
@@ -38,7 +54,7 @@
 .p-body pre{background:var(--panel);border:1px solid var(--line);padding:18px 20px;overflow-x:auto;margin:0 0 24px}
 .p-body pre code{background:none;color:var(--body);padding:0;font-size:.9rem;line-height:1.7}
 .p-body img{max-width:100%;display:block;margin:0 0 24px;border:1px solid var(--line)}
-.p-body hr{border:0;border-top:1px dashed var(--line-2);margin:40px 0}
+.p-body hr{border:0;border-top:1px solid var(--line-2);margin:40px 0}
 
 /* ===== RODAPÉ do post (voltar pro índice / home) ===== */
 .p-foot{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font:500 11px var(--fm);letter-spacing:.18em;flex-wrap:wrap}
@@ -46,7 +62,7 @@
 /* ===== ÍNDICE (posts/index.html) ===== */
 .p-list-head{margin-bottom:36px}
 .p-list .p-item{display:block;text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:26px 28px;margin-bottom:18px;transition:border-color .25s,transform .25s}
-.p-item:hover{border-color:var(--g3);transform:translateY(-2px)}
+.p-item:hover{border-color:var(--g3);transform:translateY(-2px);background:linear-gradient(180deg,rgba(229,72,77,.04),rgba(229,72,77,0) 60%),var(--panel)}
 .pi-date{font:400 11px var(--fm);letter-spacing:.18em;color:var(--g2)}
 .pi-title{font:600 1.3rem/1.3 var(--fh);color:var(--ink);margin:8px 0 10px}
 .pi-sum{font:400 .95rem/1.65 var(--fb);color:var(--body);margin:0 0 14px}
@@ -62,7 +78,7 @@
   .p-lang a,.p-lang span{padding:8px 0}
   .p-lang a{padding:8px 2px}
   /* escopo no header: o .p-back do rodapé do artigo mantém o layout em linha */
-  .p-head .p-back{order:3;flex:1 1 100%;letter-spacing:.1em;padding-top:10px;border-top:1px dashed rgba(229,130,123,.14)}
+  .p-head .p-back{order:3;flex:1 1 100%;letter-spacing:.1em;padding-top:10px;border-top:1px solid var(--line)}
   .p-meta{margin-bottom:32px}
   .p-item{padding:20px 18px}
 }
