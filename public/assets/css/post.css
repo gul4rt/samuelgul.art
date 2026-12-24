@@ -19,20 +19,25 @@
 /* ===== ARTIGO ===== */
 .p-main{position:relative;z-index:1;padding:130px 0 60px}
 /* manchas abstratas do blog, no espírito das seções da home: 3 luzes defasadas
-   no topo (cabeçalho do artigo/índice) e outras 3 na base (rodapé/paginação).
-   ::after respira dessincronizado (delay negativo) pra não pulsar junto */
-.p-main::before,.p-main::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;animation:glow-breathe 12s ease-in-out infinite alternate}
-.p-main::before{background:
-  radial-gradient(340px at 18% 8%,rgba(229,72,77,.04),transparent 70%),
-  radial-gradient(440px 200px at 2% 4%,rgba(229,72,77,.03),transparent 70%),
-  radial-gradient(200px at 36% 16%,rgba(229,72,77,.025),transparent 70%)}
-.p-main::after{animation-delay:-6s;background:
-  radial-gradient(300px at 78% 92%,rgba(229,72,77,.035),transparent 70%),
-  radial-gradient(400px 200px at 98% 99%,rgba(229,72,77,.025),transparent 70%),
-  radial-gradient(180px at 58% 84%,rgba(229,72,77,.02),transparent 70%)}
-@keyframes glow-breathe{from{opacity:.88}to{opacity:1}}
+   no topo (cabeçalho do artigo/índice) e outras 3 na base. Só círculos, com
+   centros afastados das bordas: luz que encosta numa borda de container é
+   cortada em linha reta e vira "quadradão". A mancha de baixo mora num
+   body::after FIXO na viewport: a .p-main é curta quando há poucos posts e o
+   recorte no fim do elemento aparecia como aresta reta; fixo na tela, o
+   "recorte" passa a ser a própria borda da viewport, invisível. */
+.p-main::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;animation:glow-breathe 12s ease-in-out infinite alternate;background:
+  radial-gradient(360px at 26% 10%,rgba(229,72,77,.04),transparent 70%),
+  radial-gradient(230px at 10% 28%,rgba(229,72,77,.03),transparent 70%),
+  radial-gradient(190px at 46% 4%,rgba(229,72,77,.025),transparent 70%)}
+body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:56vh;z-index:-1;pointer-events:none;animation:glow-breathe 12s ease-in-out -6s infinite alternate;background:
+  radial-gradient(300px at 74% 92%,rgba(229,72,77,.035),transparent 70%),
+  radial-gradient(210px at 90% 80%,rgba(229,72,77,.025),transparent 70%),
+  radial-gradient(170px at 56% 104%,rgba(229,72,77,.02),transparent 70%)}
+/* respiração via brightness, não opacity (costura de tiles do compositor
+   aparece como quadrado com opacity animada em alphas baixos) */
+@keyframes glow-breathe{from{filter:brightness(.85)}to{filter:brightness(1)}}
 @media (prefers-reduced-motion: reduce){
-  .p-main::before,.p-main::after{animation:none}
+  .p-main::before,body::after{animation:none}
 }
 .p-wrap{width:min(760px,92vw);margin-inline:auto}
 .p-kicker{font:500 12px var(--fm);letter-spacing:.24em;color:var(--g2);margin:0 0 20px}

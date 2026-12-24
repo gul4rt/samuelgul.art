@@ -93,6 +93,9 @@ body.scrolled .scroll-cue{opacity:0;transition-delay:0s}
 section{position:relative}
 #about::before,#focus::before,#track::before,footer::before{
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  /* respiração via brightness, NÃO opacity: opacity animada faz o compositor
+     do Chrome rasterizar em tiles de 256px e a costura entre tiles aparece
+     como um quadrado visível em alphas tão baixos (verificado em teste) */
   animation:glow-breathe 12s ease-in-out infinite alternate;
 }
 /* composição assimétrica: cada seção com uma forma própria */
@@ -138,7 +141,7 @@ footer::after{
   -webkit-mask-image:radial-gradient(440px at 50% 82%,rgba(0,0,0,.22),transparent 70%);
   mask-image:radial-gradient(440px at 50% 82%,rgba(0,0,0,.22),transparent 70%);
 }
-@keyframes glow-breathe{from{opacity:.88}to{opacity:1}}
+@keyframes glow-breathe{from{filter:brightness(.85)}to{filter:brightness(1)}}
 @media (prefers-reduced-motion: reduce){
   #about::before,#focus::before,#track::before,footer::before{animation:none}
 }
