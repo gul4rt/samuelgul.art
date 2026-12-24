@@ -28,7 +28,9 @@ const importMap = JSON.stringify({
 <!-- o importmap PRECISA ficar no HTML (a spec não permite arquivo separado) -->
 <script is:inline type="importmap" set:html={importMap}></script>
 
-<script is:inline defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<!-- lucide vendorizado (audit MEDIUM-001): sem CDN de terceiros em runtime.
+     Pra atualizar: baixar a nova versão fixada em public/assets/js/vendor/ e trocar o src. -->
+<script is:inline defer src="./assets/js/vendor/lucide-1.96.0.min.js"></script>
 
 <!-- caminhos relativos: funciona em github.io/repo/, no repo raiz e no domínio próprio -->
 <link rel="stylesheet" href="./assets/css/tokens.css">

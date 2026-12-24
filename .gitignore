@@ -3,3 +3,6 @@ migração.md
 node_modules/
 dist/
 .astro/
+.claude/
+.agents/
+skills-lock.json
